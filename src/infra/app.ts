@@ -7,6 +7,7 @@ import { authRoutes } from "./http/controllers/auth/route";
 import { projectRoutes } from "./http/controllers/projects/route";
 import { AppError } from "@/core/errors/app-error";
 import { ZodError } from "zod";
+import { taskRoutes } from "./http/controllers/tasks/route";
 
 export const app = fastify({
   logger: true,
@@ -33,6 +34,7 @@ app.register(fastifyCookie)
 // Routes
 app.register(authRoutes)
 app.register(projectRoutes)
+app.register(taskRoutes)
 
 app.get('/health', async () => {
   return { status: 'ok' }

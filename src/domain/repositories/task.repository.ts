@@ -4,6 +4,7 @@ import { IListManyRequest, IListManyResponse } from "./interfaces/list-many-inte
 export interface TasksRepository {
   addTask(data: Prisma.TaskCreateInput): Promise<Task>
   listManyByProjectId(projectId: string, data?: IListManyRequest): Promise<IListManyResponse<Task[]>>
+  findById(id: string): Promise<Task | null>
   update(id: string, data: Prisma.TaskUpdateInput): Promise<Task>
   delete(id: string): Promise<void>
 }

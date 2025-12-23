@@ -41,6 +41,14 @@ export class PrismaTasksRepository implements TasksRepository {
     }
   }
 
+  async findById(id: string): Promise<Task | null> {
+    const task = await prisma.task.findUnique({
+      where: { id },
+    })
+
+    return task;
+  }
+
   async update(id: string, data: Prisma.TaskUpdateInput): Promise<Task> {
     const task = await prisma.task.update({
       where: { id },
